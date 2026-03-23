@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bion Terapias & Cursos | Desperte sua Energia</title>
+  <meta name="description" content="Bion Terapias Holísticas — Reiki, Cromoterapia, Aromaterapia, Yoga, Meditação, Barras de Access, Massoterapia, PNL e Tarot. Equilíbrio energético e expansão da consciência." />
+  <meta name="keywords" content="terapias holísticas, reiki, meditação, yoga, cromoterapia, aromaterapia, PNL, tarot, barras de access, massoterapia" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #050508;
+      --deep: #0a0a12;
+      --gold: #c9a84c;
+      --gold-light: #e2c47a;
+      --gold-dim: rgba(201,168,76,0.18);
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --blue: #60a5fa;
+      --rose: #f472b6;
+      --glow-purple: rgba(139,92,246,0.35);
+      --glow-pink: rgba(236,72,153,0.25);
+      --glow-gold: rgba(201,168,76,0.4);
+      --text-main: #f0eee8;
+      --text-muted: rgba(240,238,232,0.55);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Montserrat', sans-serif;
+      --wa-link: "https://wa.me/554891859834?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bion%20e%20quero%20saber%20mais%20sobre%20as%20terapias.";
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* ── CANVAS PARTICLES ── */
+    #cosmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(5,5,8,0.6);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      transition: background .4s;
+    }
+    nav.scrolled { background: rgba(5,5,8,0.88); }
+
+    .nav-logo { display: flex; align-items: center; gap: .8rem; }
+    .nav-logo img { height: 48px; filter: drop-shadow(0 0 10px rgba(201,168,76,.5)); }
+    .nav-logo span {
+      font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 500; letter-spacing: .06em;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: .72rem; font-weight: 400; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none; transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      font-size: .7rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #050508; padding: .55rem 1.4rem; border-radius: 2rem;
+      text-decoration: none; transition: opacity .3s, transform .3s;
+    }
+    .nav-cta:hover { opacity: .85; transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 110; }
+    .hamburger span { width: 24px; height: 1.5px; background: var(--gold); display: block; transition: .3s; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute; border-radius: 50%; filter: blur(80px);
+      animation: orb-float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .orb1 { width: 520px; height: 520px; background: radial-gradient(circle, rgba(139,92,246,.28), transparent 70%); top: -80px; right: -100px; animation-delay: 0s; }
+    .orb2 { width: 380px; height: 380px; background: radial-gradient(circle, rgba(236,72,153,.22), transparent 70%); bottom: 50px; left: -80px; animation-delay: -3s; }
+    .orb3 { width: 280px; height: 280px; background: radial-gradient(circle, rgba(96,165,250,.18), transparent 70%); top: 40%; left: 50%; transform: translate(-50%,-50%); animation-delay: -5s; }
+
+    @keyframes orb-float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.04); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2; text-align: center;
+      padding: 2rem 1.5rem; max-width: 780px;
+      animation: fade-up .9s ease both;
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      border: 1px solid rgba(201,168,76,.3); border-radius: 2rem;
+      padding: .35rem 1rem; margin-bottom: 1.8rem;
+      font-size: .65rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); backdrop-filter: blur(8px);
+      background: rgba(201,168,76,.06);
+    }
+    .hero-badge::before { content: '✦'; font-size: .55rem; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 300; line-height: 1.18;
+      letter-spacing: .02em; margin-bottom: 1.4rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--rose) 50%, var(--purple) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: .85rem; font-weight: 300; letter-spacing: .06em;
+      color: var(--text-muted); max-width: 460px; margin: 0 auto 2.4rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: #050508; font-weight: 600; font-size: .75rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: .9rem 2rem; border-radius: 3rem;
+      text-decoration: none; transition: all .3s;
+      box-shadow: 0 0 30px rgba(201,168,76,.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(201,168,76,.55); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .6rem;
+      border: 1px solid rgba(201,168,76,.35); color: var(--gold-light);
+      font-size: .75rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+      padding: .9rem 2rem; border-radius: 3rem;
+      text-decoration: none; transition: all .3s;
+      backdrop-filter: blur(6px);
+    }
+    .btn-ghost:hover { background: rgba(201,168,76,.08); border-color: var(--gold); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: var(--text-muted); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+      animation: pulse-scroll 2.5s ease-in-out infinite;
+    }
+    .hero-scroll::after {
+      content: ''; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    @keyframes pulse-scroll { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; gap: 1.2rem;
+      max-width: 340px; margin: 0 auto 1rem;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+    }
+    .divider span { color: var(--gold); font-size: .8rem; }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; padding: 7rem 1.5rem; }
+
+    .section-label {
+      font-size: .62rem; letter-spacing: .28em; text-transform: uppercase;
+      color: var(--gold); display: flex; align-items: center; gap: .7rem;
+      margin-bottom: 1rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, var(--gold-dim), transparent); max-width: 80px; }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300; line-height: 1.2;
+    }
+    .section-title em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold-light), var(--rose));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ── SOBRE ── */
+    #sobre { background: linear-gradient(180deg, var(--black) 0%, var(--deep) 100%); }
+
+    .sobre-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .sobre-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .sobre-ring {
+      width: 320px; height: 320px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.2);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; animation: ring-spin 20s linear infinite;
+    }
+    .sobre-ring::before {
+      content: ''; position: absolute; inset: -18px; border-radius: 50%;
+      border: 1px solid rgba(139,92,246,.15);
+      animation: ring-spin-rev 14s linear infinite;
+    }
+    @keyframes ring-spin { to { transform: rotate(360deg); } }
+    @keyframes ring-spin-rev { to { transform: rotate(-360deg); } }
+
+    .sobre-ring-dot {
+      position: absolute; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 12px var(--glow-gold);
+    }
+    .dot1 { top: -4px; left: 50%; transform: translateX(-50%); }
+    .dot2 { bottom: -4px; left: 50%; transform: translateX(-50%); }
+    .dot3 { left: -4px; top: 50%; transform: translateY(-50%); }
+    .dot4 { right: -4px; top: 50%; transform: translateY(-50%); }
+
+    .sobre-atom {
+      font-size: 5rem; animation: atom-glow 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px var(--purple));
+    }
+    @keyframes atom-glow { 0%,100% { filter: drop-shadow(0 0 20px var(--purple)); } 50% { filter: drop-shadow(0 0 40px var(--pink)); } }
+
+    .sobre-text p {
+      color: var(--text-muted); font-size: .88rem; font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .sobre-pillars {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .8rem; margin-top: 2rem;
+    }
+    .pillar {
+      display: flex; align-items: center; gap: .7rem;
+      font-size: .75rem; color: var(--text-muted); font-weight: 300;
+    }
+    .pillar-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--gold-dim); border: 1px solid rgba(201,168,76,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; flex-shrink: 0;
+    }
+
+    /* ── SERVIÇOS ── */
+    #servicos { background: var(--black); }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem; max-width: 1100px; margin: 3.5rem auto 0;
+    }
+
+    .card-servico {
+      background: linear-gradient(135deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 1.2rem; padding: 2rem 1.6rem;
+      transition: all .4s cubic-bezier(.16,1,.3,1);
+      cursor: default; position: relative; overflow: hidden;
+    }
+    .card-servico::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(135deg, var(--glow-purple), var(--glow-pink));
+      opacity: 0; transition: opacity .4s;
+    }
+    .card-servico:hover { border-color: rgba(201,168,76,.25); transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .card-servico:hover::before { opacity: .06; }
+
+    .card-icon {
+      font-size: 2.2rem; margin-bottom: 1rem;
+      display: inline-flex; width: 54px; height: 54px;
+      align-items: center; justify-content: center;
+      background: var(--gold-dim); border-radius: .8rem;
+      border: 1px solid rgba(201,168,76,.15);
+    }
+    .card-servico h3 {
+      font-family: var(--font-display); font-size: 1.25rem;
+      font-weight: 500; margin-bottom: .5rem; letter-spacing: .03em;
+    }
+    .card-servico p { font-size: .77rem; color: var(--text-muted); font-weight: 300; line-height: 1.65; }
+
+    /* ── CURSOS ── */
+    #cursos {
+      background: linear-gradient(135deg, var(--deep) 0%, #0d0820 50%, var(--deep) 100%);
+    }
+    .cursos-inner {
+      max-width: 900px; margin: 0 auto; text-align: center;
+    }
+    .cursos-cards {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin: 3rem 0;
+    }
+    .curso-card {
+      background: linear-gradient(135deg, rgba(139,92,246,.08), rgba(236,72,153,.05));
+      border: 1px solid rgba(139,92,246,.2);
+      border-radius: 1.4rem; padding: 2.4rem 2rem;
+      text-align: left; transition: all .4s;
+    }
+    .curso-card:hover { border-color: rgba(201,168,76,.3); transform: translateY(-4px); }
+    .curso-card .cc-icon { font-size: 2.5rem; margin-bottom: 1.2rem; display: block; }
+    .curso-card h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; margin-bottom: .6rem; }
+    .curso-card p { font-size: .8rem; color: var(--text-muted); font-weight: 300; }
+    .curso-card .cc-tag {
+      display: inline-flex; margin-top: 1rem;
+      font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(201,168,76,.25);
+      padding: .3rem .8rem; border-radius: 2rem;
+    }
+
+    /* ── DEPOIMENTOS ── */
+    #depoimentos { background: var(--black); }
+
+    .depo-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.4rem; max-width: 1100px; margin: 3.5rem auto 0;
+    }
+    .depo-card {
+      background: linear-gradient(135deg, rgba(255,255,255,.025), rgba(255,255,255,.01));
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 1.2rem; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .depo-card:hover { border-color: rgba(201,168,76,.2); transform: translateY(-3px); }
+    .depo-card::before {
+      content: '\201C'; position: absolute; top: .8rem; right: 1.4rem;
+      font-family: var(--font-display); font-size: 5rem; color: rgba(201,168,76,.1);
+      line-height: 1;
+    }
+    .depo-text { font-size: .85rem; color: var(--text-muted); font-weight: 300; line-height: 1.75; margin-bottom: 1.4rem; }
+    .depo-author { display: flex; align-items: center; gap: .8rem; }
+    .depo-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; flex-shrink: 0;
+    }
+    .depo-name { font-size: .8rem; font-weight: 500; margin-bottom: .1rem; }
+    .depo-stars { font-size: .65rem; color: var(--gold); letter-spacing: .05em; }
+
+    /* ── GALERIA ── */
+    #galeria { background: var(--deep); }
+
+    .galeria-mosaic {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 220px);
+      gap: .8rem; max-width: 1100px; margin: 3rem auto 0;
+      border-radius: 1.2rem; overflow: hidden;
+    }
+    .galeria-cell {
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .galeria-cell:first-child { grid-column: span 2; grid-row: span 2; }
+    .galeria-cell:nth-child(4) { grid-column: span 2; }
+
+    .galeria-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      transition: transform .5s cubic-bezier(.16,1,.3,1);
+    }
+    .galeria-cell:hover .galeria-inner { transform: scale(1.06); }
+
+    .gc1 { background: linear-gradient(135deg, #1a0a2e, #2d1060); }
+    .gc2 { background: linear-gradient(135deg, #0a1a2e, #0c2a50); }
+    .gc3 { background: linear-gradient(135deg, #2e0a1a, #501030); }
+    .gc4 { background: linear-gradient(135deg, #0a2e1a, #104020); }
+    .gc5 { background: linear-gradient(135deg, #1a1a2e, #2e1060); }
+    .gc6 { background: linear-gradient(135deg, #2e1a0a, #503010); }
+
+    .galeria-overlay {
+      position: absolute; inset: 0; display: flex; align-items: flex-end;
+      background: linear-gradient(to top, rgba(0,0,0,.6), transparent);
+      padding: 1rem; opacity: 0; transition: opacity .3s;
+    }
+    .galeria-cell:hover .galeria-overlay { opacity: 1; }
+    .galeria-overlay span { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+
+    /* ── CTA FINAL ── */
+    #cta {
+      text-align: center;
+      background: linear-gradient(135deg, #0a0820 0%, #12061e 50%, #080a20 100%);
+    }
+    .cta-inner { max-width: 700px; margin: 0 auto; }
+    .cta-glow {
+      position: absolute; width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(139,92,246,.18), transparent 70%);
+      left: 50%; top: 50%; transform: translate(-50%,-50%);
+      pointer-events: none; filter: blur(40px);
+    }
+    .cta-inner .section-title { margin-bottom: 1.2rem; }
+    .cta-sub { color: var(--text-muted); font-size: .85rem; font-weight: 300; margin-bottom: 2.4rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #030305;
+      border-top: 1px solid rgba(201,168,76,.08);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-logo { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-bottom: 1.5rem; }
+    .footer-logo img { height: 44px; filter: drop-shadow(0 0 8px rgba(201,168,76,.4)); }
+    .footer-logo span {
+      font-family: var(--font-display); font-size: 1.3rem;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .footer-links a { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color .3s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: .68rem; color: rgba(240,238,232,.25); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,.45);
+      text-decoration: none; transition: transform .3s, box-shadow .3s;
+      animation: wa-bounce 3s ease-in-out infinite;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,.6); }
+    @keyframes wa-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    .wa-float svg { width: 30px; height: 30px; fill: white; }
+
+    /* ── UTILITIES ── */
+    .center { text-align: center; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.4rem; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .sobre-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .sobre-visual { display: none; }
+      .cursos-cards { grid-template-columns: 1fr; }
+      .galeria-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 180px); }
+      .galeria-cell:first-child { grid-column: span 2; grid-row: span 1; }
+      .galeria-cell:nth-child(4) { grid-column: span 1; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 5rem 1.2rem; }
+      .depo-grid { grid-template-columns: 1fr; }
+      .galeria-mosaic { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .galeria-cell, .galeria-cell:first-child, .galeria-cell:nth-child(4) { grid-column: span 1; grid-row: span 1; height: 160px; }
+      .sobre-pillars { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      position: fixed; inset: 0; z-index: 105;
+      background: rgba(5,5,8,.97); backdrop-filter: blur(20px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem; transform: translateX(100%); transition: transform .4s ease;
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav a {
+      font-size: 1.1rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none; transition: color .3s;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-nav .btn-primary { font-size: .8rem; }
+  </style>
+</head>
+<body>
+
+<!-- Canvas -->
+<canvas id="cosmos"></canvas>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <img src="ChatGPT_Image_Mar_11__2026__03_09_49_PM-removebg-preview.png" alt="Bion Logo" />
+    <span>Bion</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Terapias</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/554891859834?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bion%20e%20quero%20saber%20mais%20sobre%20as%20terapias." target="_blank">Agendar</a>
+  <div class="hamburger" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#sobre" onclick="closeMob()">Sobre</a>
+  <a href="#servicos" onclick="closeMob()">Terapias</a>
+  <a href="#cursos" onclick="closeMob()">Cursos</a>
+  <a href="#depoimentos" onclick="closeMob()">Depoimentos</a>
+  <a href="#galeria" onclick="closeMob()">Galeria</a>
+  <a class="btn-primary" href="https://wa.me/554891859834?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bion%20e%20quero%20saber%20mais%20sobre%20as%20terapias." target="_blank">✦ Agendar Atendimento</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Terapias Holísticas & Expansão da Consciência</div>
+    <h1 class="hero-title">
+      Desperte sua energia,<br/>
+      <em>transforme sua realidade.</em>
+    </h1>
+    <p class="hero-sub">Integrando corpo, mente e espírito em uma jornada única de autoconhecimento e equilíbrio energético.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://wa.me/554891859834?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bion%20e%20quero%20saber%20mais%20sobre%20as%20terapias." target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Agendar no WhatsApp
+      </a>
+      <a class="btn-ghost" href="#servicos">Conhecer Terapias</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">Explorar</div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-grid">
+    <div class="sobre-visual">
+      <div class="sobre-ring">
+        <div class="sobre-ring-dot dot1"></div>
+        <div class="sobre-ring-dot dot2"></div>
+        <div class="sobre-ring-dot dot3"></div>
+        <div class="sobre-ring-dot dot4"></div>
+        <div class="sobre-atom">⚛️</div>
+      </div>
+    </div>
+    <div class="sobre-text reveal">
+      <div class="section-label">Nossa Essência</div>
+      <h2 class="section-title">O que é a <em>Bion?</em></h2>
+      <p style="margin-top:1.5rem">A Bion nasceu da crença de que a saúde verdadeira vai além do corpo físico. Somos um espaço sagrado de cura e transformação, onde cada sessão é uma oportunidade única de reconexão consigo mesmo.</p>
+      <p>Trabalhamos com terapias integrativas reconhecidas, unindo o melhor da sabedoria milenar com as práticas contemporâneas de bem-estar, para que você possa viver em pleno equilíbrio energético.</p>
+      <div class="sobre-pillars">
+        <div class="pillar"><div class="pillar-icon">🌿</div>Terapias Integrativas</div>
+        <div class="pillar"><div class="pillar-icon">⚡</div>Equilíbrio Energético</div>
+        <div class="pillar"><div class="pillar-icon">🌌</div>Expansão da Consciência</div>
+        <div class="pillar"><div class="pillar-icon">🔑</div>Autoconhecimento</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="center reveal">
+    <div class="section-label" style="justify-content:center">Nossas Terapias</div>
+    <h2 class="section-title">Serviços <em>Holísticos</em></h2>
+    <p style="color:var(--text-muted);font-size:.85rem;max-width:480px;margin:.8rem auto 0;font-weight:300">Cada modalidade é cuidadosamente selecionada para promover seu bem-estar em todas as dimensões do ser.</p>
+  </div>
+  <div class="servicos-grid">
+
+    <div class="card-servico reveal">
+      <div class="card-icon">✋</div>
+      <h3>Reiki</h3>
+      <p>Técnica japonesa de canalização de energia vital para reequilibrar o campo energético, reduzir o estresse e promover a cura natural do organismo.</p>
+    </div>
+
+    <div class="card-servico reveal">
+      <div class="card-icon">🌈</div>
+      <h3>Cromoterapia</h3>
+      <p>Utilização terapêutica das cores e suas frequências vibratórias para harmonizar emoções, restaurar o equilíbrio e estimular a vitalidade.</p>
+    </div>
+
+    <div class="card-servico reveal">
+      <div class="card-icon">🌸</div>
+      <h3>Aromaterapia</h3>
+      <p>Uso de óleos essenciais puros extraídos de plantas medicinais para equilibrar corpo e mente, aliviando tensões e promovendo bem-estar profundo.</p>
+    </div>
+
+    <div class="card-servico reveal">
+      <div class="card-icon">🧘</div>
+      <h3>Yoga</h3>
+      <p>Prática milenar que integra postura, respiração e meditação, fortalecendo a conexão entre corpo, mente e espírito em harmonia plena.</p>
+    </div>
+
+    <div class="card-servico reveal">
+      <div class="card-icon">🌀</div>
+      <h3>Meditação</h3>
+      <p>Técnicas guiadas de quietude mental que desenvolvem presença, clareza interior e uma profunda sensação de paz e equilíbrio duradouro.</p>
+    </div>
+
+    <div class="card-servico reveal">
+      <div class="card-icon">⚡</div>
+      <h3>Barras de Access</h3>
+      <p>Toque suave em 32 pontos na cabeça que liberam cargas elétrica de pensamentos, sentimentos e emoções, criando espaço para novas possibilidades.</p>
+    </div>
+
+    <div class="card-servico reveal">
+      <div class="card-icon">💆</div>
+      <h3>Massoterapia</h3>
+      <p>Técnicas manuais terapêuticas que aliviam tensões musculares, melhoram a circulação e restauram o fluxo energético natural do corpo.</p>
+    </div>
+
+    <div class="card-servico reveal">
+      <div class="card-icon">🧠</div>
+      <h3>PNL</h3>
+      <p>Programação Neurolinguística para reprogramar padrões limitantes, desenvolver recursos internos e alcançar mudanças poderosas e duradouras.</p>
+    </div>
+
+    <div class="card-servico reveal">
+      <div class="card-icon">🔮</div>
+      <h3>Tarot</h3>
+      <p>Leitura simbólica e terapêutica que ilumina padrões inconscientes, oferece clareza sobre momentos de vida e apoia o processo de autoconhecimento.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CURSOS & E-BOOKS -->
+<section id="cursos">
+  <div class="cursos-inner">
+    <div class="reveal center">
+      <div class="section-label" style="justify-content:center">Conhecimento & Evolução</div>
+      <h2 class="section-title">Cursos & <em>E-books</em></h2>
+      <p style="color:var(--text-muted);font-size:.85rem;margin:.8rem auto 0;font-weight:300;max-width:480px">Expanda seu conhecimento e acelere sua evolução pessoal e espiritual com nossos conteúdos exclusivos.</p>
+    </div>
+    <div class="cursos-cards reveal">
+      <div class="curso-card">
+        <span class="cc-icon">🎓</span>
+        <h3>Cursos Online</h3>
+        <p>Aprenda terapias holísticas no conforto da sua casa. Formações completas em Reiki, PNL, Meditação e muito mais, com certificação.</p>
+        <span class="cc-tag">✦ Acesso imediato</span>
+      </div>
+      <div class="curso-card">
+        <span class="cc-icon">📖</span>
+        <h3>E-books</h3>
+        <p>Guias práticos e aprofundados sobre autoconhecimento, equilíbrio energético, chakras e transformação pessoal.</p>
+        <span class="cc-tag">✦ Download digital</span>
+      </div>
+    </div>
+    <a class="btn-primary" href="https://wa.me/554891859834?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bion%20e%20quero%20saber%20mais%20sobre%20os%20cursos%20e%20e-books." target="_blank">Acessar Conteúdos</a>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="center reveal">
+    <div class="section-label" style="justify-content:center">Histórias Reais</div>
+    <h2 class="section-title">O que dizem nossos <em>pacientes</em></h2>
+  </div>
+  <div class="depo-grid">
+
+    <div class="depo-card reveal">
+      <p class="depo-text">As sessões de Reiki com a Bion mudaram completamente minha relação com minha própria energia. Sinto uma leveza e clareza que não experimentava há anos. É como se tivessem ligado uma luz interior.</p>
+      <div class="depo-author">
+        <div class="depo-avatar">🌸</div>
+        <div>
+          <div class="depo-name">Ana Carolina S.</div>
+          <div class="depo-stars">★★★★★ Reiki</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card reveal">
+      <p class="depo-text">Fiz o curso de PNL e foi transformador. Em poucas semanas, reprogramei crenças que me limitavam há décadas. O conteúdo é profundo e a metodologia é incrível. Recomendo de olhos fechados.</p>
+      <div class="depo-author">
+        <div class="depo-avatar">⭐</div>
+        <div>
+          <div class="depo-name">Rodrigo M.</div>
+          <div class="depo-stars">★★★★★ Curso PNL</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card reveal">
+      <p class="depo-text">A Cromoterapia e Aromaterapia juntas foram uma experiência transcendente. Entrei ansiosa e saí completamente renovada, com uma sensação de paz que durou semanas. Voltarei com certeza.</p>
+      <div class="depo-author">
+        <div class="depo-avatar">🌊</div>
+        <div>
+          <div class="depo-name">Fernanda L.</div>
+          <div class="depo-stars">★★★★★ Cromoterapia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card reveal">
+      <p class="depo-text">As Barras de Access foram reveladores. Nunca acreditei muito nessas terapias, mas após a primeira sessão, senti uma diferença enorme na minha mente. Menos ruído mental, mais presença.</p>
+      <div class="depo-author">
+        <div class="depo-avatar">🔮</div>
+        <div>
+          <div class="depo-name">Marcos T.</div>
+          <div class="depo-stars">★★★★★ Barras de Access</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card reveal">
+      <p class="depo-text">A leitura de Tarot foi profunda e respeitosa. Não é sobre o futuro — é sobre entender seus próprios padrões e encontrar clareza para suas escolhas. Saí com um mapa interior muito mais claro.</p>
+      <div class="depo-author">
+        <div class="depo-avatar">🌙</div>
+        <div>
+          <div class="depo-name">Júlia R.</div>
+          <div class="depo-stars">★★★★★ Tarot</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card reveal">
+      <p class="depo-text">Comecei com yoga e meditação pela Bion e hoje são parte da minha rotina diária. A qualidade do ensino é excepcional. Minha saúde física e mental melhoraram de formas que nem esperava.</p>
+      <div class="depo-author">
+        <div class="depo-avatar">🧘</div>
+        <div>
+          <div class="depo-name">Priscila A.</div>
+          <div class="depo-stars">★★★★★ Yoga & Meditação</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="center reveal">
+    <div class="section-label" style="justify-content:center">Nosso Espaço</div>
+    <h2 class="section-title">Galeria de <em>Energia</em></h2>
+    <p style="color:var(--text-muted);font-size:.85rem;margin:.8rem auto 0;font-weight:300">Cada imagem carrega a essência de transformação que vivemos juntos.</p>
+  </div>
+  <div class="galeria-mosaic reveal">
+    <div class="galeria-cell">
+      <div class="galeria-inner gc1">🌌</div>
+      <div class="galeria-overlay"><span>Expansão da Consciência</span></div>
+    </div>
+    <div class="galeria-cell">
+      <div class="galeria-inner gc2">✨</div>
+      <div class="galeria-overlay"><span>Energia & Luz</span></div>
+    </div>
+    <div class="galeria-cell">
+      <div class="galeria-inner gc3">🌸</div>
+      <div class="galeria-overlay"><span>Florescimento Interior</span></div>
+    </div>
+    <div class="galeria-cell">
+      <div class="galeria-inner gc4">🌿</div>
+      <div class="galeria-overlay"><span>Conexão com a Natureza</span></div>
+    </div>
+    <div class="galeria-cell">
+      <div class="galeria-inner gc5">🔮</div>
+      <div class="galeria-overlay"><span>Mistério & Sabedoria</span></div>
+    </div>
+    <div class="galeria-cell">
+      <div class="galeria-inner gc6">🕯️</div>
+      <div class="galeria-overlay"><span>Presença & Calma</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner reveal">
+    <div class="divider"><span>✦</span></div>
+    <h2 class="section-title" style="margin-top:1rem">Comece sua jornada de<br/><em>transformação agora</em></h2>
+    <p class="cta-sub" style="margin-top:1rem">Dê o primeiro passo. Um atendimento pode mudar a forma como você vê a si mesmo e ao mundo ao seu redor.</p>
+    <a class="btn-primary" href="https://wa.me/554891859834?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bion%20e%20quero%20saber%20mais%20sobre%20as%20terapias." target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Agendar Atendimento no WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="ChatGPT_Image_Mar_11__2026__03_09_49_PM-removebg-preview.png" alt="Bion" />
+    <span>Bion Terapias & Cursos</span>
+  </div>
+  <div class="footer-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Terapias</a>
+    <a href="#cursos">Cursos</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="https://wa.me/554891859834?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bion%20e%20quero%20saber%20mais%20sobre%20as%20terapias." target="_blank">WhatsApp</a>
+  </div>
+  <p class="footer-copy">© 2025 Bion Terapias & Cursos. Todos os direitos reservados. Feito com ✦ e intenção.</p>
+</footer>
+
+<!-- WhatsApp Float -->
+<a class="wa-float" href="https://wa.me/554891859834?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bion%20e%20quero%20saber%20mais%20sobre%20as%20terapias." target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// ── PARTICLES ──
+(function(){
+  const c = document.getElementById('cosmos');
+  const ctx = c.getContext('2d');
+  let W, H, particles = [];
+
+  function resize(){
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = ['rgba(139,92,246,', 'rgba(236,72,153,', 'rgba(96,165,250,', 'rgba(201,168,76,'];
+
+  for(let i=0;i<110;i++){
+    particles.push({
+      x: Math.random()*1920,
+      y: Math.random()*1080,
+      r: Math.random()*1.4+.2,
+      vx: (Math.random()-.5)*.18,
+      vy: (Math.random()-.5)*.18,
+      alpha: Math.random()*.6+.1,
+      color: COLORS[Math.floor(Math.random()*COLORS.length)],
+      pulse: Math.random()*Math.PI*2,
+      pulseSpeed: .008+Math.random()*.012
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      p.pulse+=p.pulseSpeed;
+      const a = p.alpha*(0.6+0.4*Math.sin(p.pulse));
+      if(p.x<-10) p.x=W+10;
+      if(p.x>W+10) p.x=-10;
+      if(p.y<-10) p.y=H+10;
+      if(p.y>H+10) p.y=-10;
+      ctx.beginPath();
+      ctx.arc(p.x%W, p.y%H, p.r, 0, Math.PI*2);
+      ctx.fillStyle = p.color+a+')';
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', ()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── MOBILE NAV ──
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mobileNav');
+ham.addEventListener('click', ()=> mob.classList.toggle('open'));
+function closeMob(){ mob.classList.remove('open'); }
+
+// ── REVEAL ON SCROLL ──
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
